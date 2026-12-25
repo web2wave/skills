@@ -1,0 +1,53 @@
+[
+ {
+  "id": "welcome",
+  "content": [
+   {
+    "type": "title",
+    "content": "Get your plan"
+   },
+   {
+    "type": "button",
+    "content": "Continue"
+   }
+  ]
+ },
+ {
+  "id": "paywall",
+  "content": [
+   {
+    "type": "timer",
+    "content": "09:59"
+   },
+   {
+    "type": "title",
+    "content": "Your plan is ready"
+   },
+   {
+    "type": "plans",
+    "plans": [
+     {
+      "content": "<b>$0.71</b> per day",
+      "period": "1 month"
+     },
+     {
+      "content": "$1.99 per week"
+     }
+    ]
+   },
+   {
+    "type": "button",
+    "content": "Continue"
+   },
+   {
+    "type": "checkbox",
+    "content": "I agree to receive marketing emails",
+    "checked": true
+   },
+   {
+    "type": "paragraph",
+    "content": "Hurry, last chance!"
+   }
+  ]
+ }
+]

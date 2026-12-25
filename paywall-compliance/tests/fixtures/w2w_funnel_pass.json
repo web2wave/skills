@@ -1,0 +1,44 @@
+{
+ "screens": [
+  {
+   "id": "paywall",
+   "content": [
+    {
+     "type": "title",
+     "content": "Choose your plan"
+    },
+    {
+     "type": "plans",
+     "plans": [
+      {
+       "title": "1-month plan",
+       "content": "$19.99 per month"
+      },
+      {
+       "title": "3-month plan",
+       "content": "$39.99 every 3 months",
+       "badge": "Best value"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "content": "Subscribe for $39.99 every 3 months"
+    },
+    {
+     "type": "paragraph",
+     "content": "Your subscription renews automatically at the price of the selected plan until you cancel. Cancel anytime in your account settings."
+    },
+    {
+     "type": "checkbox",
+     "content": "Add a meal guide for $4.99 (optional)",
+     "checked": false
+    },
+    {
+     "type": "links",
+     "content": "<a href=\"/terms\">Terms of Use</a> <a href=\"/privacy\">Privacy Policy</a> <a href=\"/refund\">Refund Policy</a> <a href=\"mailto:help@example.com\">Support</a>"
+    }
+   ]
+  }
+ ]
+}
