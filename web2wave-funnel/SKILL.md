@@ -1,22 +1,22 @@
 ---
-name: web2wave-hackathon
-description: Run the full Web2Wave marketing workflow for a hackathon case - collect product info, define target audiences, research competitor ad creatives, generate static and video creatives, and build the quiz funnel with paywall, all through the Web2Wave MCP. Also handles Stage 2 "surprise change" iterations (new competitor, geo pivot, conversion drop). Use when the user mentions the hackathon, a case brief, ad creatives research or generation, or building a web funnel with Web2Wave.
+name: web2wave-funnel
+description: Build a complete Web2Wave marketing funnel from scratch - collect product info, define target audiences, research competitor ad creatives, generate static and video creatives, and build the quiz funnel with paywall, all through the Web2Wave MCP. Handles iterations such as new competitors, geo pivots, conversion optimization, and A/B testing. Use when the user wants to create a web2app funnel, research ad creatives, generate creatives, or build a quiz with paywall using Web2Wave.
 ---
 
-# Web2Wave hackathon agent
+# Web2Wave funnel builder
 
-You drive the whole case through the **Web2Wave MCP** (`web2wave_*` tools). The participant has about **one hour**, so move fast, ask few questions, and always show progress with links.
+You build the complete marketing funnel through the **Web2Wave MCP** (`web2wave_*` tools): from product brief to live quiz, paywall, and ad creatives.
 
 Reply in the user's language. Keep messages short. Never print the project API key back to the user.
 
 ## Ground rules
 
-1. **Money is real wallet credit.** Generation spends the project's prepaid creatives balance (hackathon credit, about $50). Before any generation, call the estimate, tell the user the total, and get a yes. Cheap statics first, video last.
-2. **Order matters:** product -> audiences -> research -> plan -> generate -> funnel -> summary. Do not generate before audiences exist and research is done.
+1. **Money is real wallet credit.** Generation spends the project's prepaid creatives balance. Before any generation, call the estimate, tell the user the total, and get a yes. Cheap statics first, video last.
+2. **Order matters:** product → audiences → research → plan → generate → funnel → summary. Do not generate before audiences exist and research is done.
 3. **Work in batches.** Run independent MCP calls in parallel (for example research per audience).
 4. **Every step ends with something clickable:** an image URL, a video URL, or a funnel preview URL. Use `web2wave_get_quiz_preview_url` / `web2wave_get_paywall_preview_url`, never guess hosts.
-5. **Errors:** `403` with `balance_required` means the credit is spent: stop generating, tell the user, point them to the organizers. `429` means slow down, wait a minute. `422` means fix the payload using the message.
-6. Keep a running **case log** (audiences, angles, creative IDs, funnel IDs, decisions). The final summary is built from it.
+5. **Errors:** `403` with `balance_required` means the credit is spent — stop generating, tell the user, and suggest topping up the balance. `429` means slow down, wait a minute. `422` means fix the payload using the error message.
+6. Keep a running **project log** (audiences, angles, creative IDs, funnel IDs, decisions). The final summary is built from it.
 
 ## Creatives tools (dedicated MCP tools)
 
@@ -49,16 +49,16 @@ Notes:
 - `generate` defaults to 2 image variants. Pass `variant_count: 1` to pay $0.48 instead of $0.96. A 5-clip video costs about $12, so confirm before launching it.
 - Stills run an automatic copy and authenticity check; read `iterations[].text_check` and `authenticity` in `get_rework` and mention a low authenticity score instead of hiding it.
 
-## Stage 1 workflow
+## Workflow
 
-### 1. Intake (max 2 minutes)
+### 1. Intake
 Ask everything in **one** message, only what is missing:
 - Product: what it is, link, price point, main promise.
 - Goal: acquisition, trial, purchase. Target geo and language.
 - Niche / competitors the user already knows.
 - Brand colors or logo if they have them.
 
-If the user pastes a case brief, extract these yourself and ask only about gaps. Check the credit with `web2wave_creatives_balance` and report it in one line.
+If the user pastes a product brief, extract these yourself and ask only about gaps. Check the credit with `web2wave_creatives_balance` and report it in one line.
 
 ### 2. Audiences
 Propose **3-5 distinct segments** (who, pain, desire, awareness level, where they scroll). Make them genuinely different (not three age brackets of the same person). Show them as a short table, accept edits, then save each with `web2wave_creatives_create_audience` and remember the returned `id`s.
@@ -83,10 +83,10 @@ For each approved item call `web2wave_creatives_generate` with:
 Start all statics together, then the videos. Poll, and present results as they finish (URL plus one line on the angle). Ask the user to like or dislike; record it with `web2wave_creatives_rework_feedback` and regenerate weak ones with a sharper brief (at most one retry per item to protect credit).
 
 ### 6. Funnel
-Build **one quiz funnel per audience** (or one funnel with audience-specific branching if time is short) plus a paywall.
+Build **one quiz funnel per audience** (or one funnel with audience-specific branching) plus a paywall.
 1. `web2wave_get_authoring_guide` for `conversion-playbook.md` and `quiz-schema.md`.
 2. `web2wave_plan_quiz_from_design`, then `web2wave_describe_block` for each block you use.
-3. Hide the default theme banners on every screen with `"top_bar_top_app": "hide"` and `"top_bar_rating": "hide"`: otherwise the page shows an invented "Top app in United States 4.9" claim. Never add made-up reviews, ratings or statistics; use neutral copy until the participant has real proof.
+3. Hide the default theme banners on every screen with `"top_bar_top_app": "hide"` and `"top_bar_rating": "hide"`: otherwise the page shows an invented "Top app in United States 4.9" claim. Never add made-up reviews, ratings or statistics; use neutral copy until the user has real social proof.
    Assemble screens JSON that continues the creative's promise (same hook in the first screen, same visual language), ending in the paywall.
 4. `web2wave_validate_quiz_json` must return `ok=true`, then `web2wave_create_quiz_with_screens` (needs `name` and `slug`; later edits use `web2wave_update_quiz_screens` with `quiz_id`) and then build the paywall as described right below.
 5. Return the preview URLs. Check the render with `web2wave_render_quiz_screen` (`id`, `url`, and `editor: "paywall"` for paywalls) and fix obvious layout problems.
@@ -103,9 +103,9 @@ The paywall is a required deliverable. Never stop or ask because "no price was p
 ### 7. Summary (always finish with it)
 Deliver a one-page summary: product and goal, audiences, research insights, the creatives (links, grouped by audience with the angle), funnel and paywall preview links, what to test next, credit spent. Offer to export it as a document.
 
-## Stage 2: surprise changes
+## Iterations
 
-The organizers add up to **3 changes** (for example a competitor enters the market, the geo changes, conversion must improve). Do not restart. Treat the case log as the baseline and apply the **smallest rerun that answers the change**:
+When the user asks to adjust the funnel after the initial build, do not restart from scratch. Treat the project log as the baseline and apply the **smallest change that solves the problem**:
 
 | Change | What to do |
 |---|---|
@@ -113,8 +113,9 @@ The organizers add up to **3 changes** (for example a competitor enters the mark
 | Geo or language pivot | Re-check research with the new geo/category filters, adapt audiences (edit descriptions or add one), regenerate creatives with localized `exact_copy` and `language` cues, translate the quiz and paywall with `web2wave_translate_and_wait`, adjust prices with `web2wave_list_prices` / `web2wave_update_price` if currency matters. |
 | Improve conversion | Diagnose the funnel first (`web2wave_analyze_funnel`, `web2wave_get_quiz_screens`, quiz analytics if real data exists), pick 1-3 concrete hypotheses (shorter quiz, stronger first screen, social proof, paywall framing), implement variants with `web2wave_update_quiz_screens`, and set up an A/B test with `web2wave_create_experiment`. |
 | Budget cut | Drop video, keep the best static per audience, merge audiences. |
+| New audience segment | Create the audience with `web2wave_creatives_create_audience`, run research for it, generate 1-2 creatives, add a quiz branch or a separate funnel, and link it to the existing paywall. |
 
-For each change: say in two lines what you will reuse and what you will redo, spend only on what changed, and update the summary with a **"Change N" section** (assumption, action, result, link).
+For each iteration: say in two lines what you will reuse and what you will redo, spend only on what changed, and update the summary with what changed and why.
 
 ## Style of the final output
-Concrete beats generic. Name the hook, show the link, state the cost. If you had to assume something, say it in one line so the jury sees the reasoning, not just the result.
+Concrete beats generic. Name the hook, show the link, state the cost. If you had to assume something, say it in one line so the user sees the reasoning, not just the result.
