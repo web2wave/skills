@@ -7,7 +7,6 @@ and auditing web2app funnels, quizzes and paywalls.
 
 | Skill | Description |
 |---|---|
-| [web2wave-hackathon](web2wave-hackathon/SKILL.md) | Run the full Web2Wave marketing workflow for a hackathon case through the Web2Wave MCP. |
 | [paywall-compliance](paywall-compliance/SKILL.md) | Audit and fix subscription paywalls and web2app funnels for store, card-network, PSP/MoR and consumer-law compliance, including dark-pattern checks. |
 
 ## paywall-compliance
